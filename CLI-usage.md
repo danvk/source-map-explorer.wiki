@@ -1,6 +1,3 @@
-
-# CLI usage
-
 ## Get help
 ```
 source-map-explorer -h
