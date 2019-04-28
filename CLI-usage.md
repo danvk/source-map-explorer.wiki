@@ -34,7 +34,7 @@ Examples:
 ```
 source-map-explorer script.js script.js.map
 ```
-Will open an HTML file containing explore result as tree data map
+Will open an HTML file containing explore result as a tree data map
 
 ![Result as HTML tree data map](https://raw.githubusercontent.com/danvk/source-map-explorer/master/screenshot.png)
 
@@ -72,6 +72,19 @@ Source  Size
 97      dist/bar.js
 137     dist/foo.js
 0       <unmapped>
+```
+## Explore and output result as HTML
+```
+source-map-explorer script.js --html
+```
+```
+<!doctype html>
+<html lang="en">
+<head>
+...
+  selectBundle(selectedBundle);
+</script>
+<html>
 ```
 ## Explore and save result as HTML file
 ```
