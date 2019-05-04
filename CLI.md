@@ -63,15 +63,15 @@ source-map-explorer script1.js script2.js --tsv
 ```
 ```
 Source  Size
-463     node_modules/browserify/node_modules/browser-pack/_prelude.js
-2854    dist/bar.js
-137     dist/foo.js
-0       <unmapped>
+node_modules/browserify/node_modules/browser-pack/_prelude.js   463
+dist/foo.js     137
+dist/bar.js     97
+<unmapped>      0
 
-463     node_modules/browserify/node_modules/browser-pack/_prelude.js
-97      dist/bar.js
-137     dist/foo.js
-0       <unmapped>
+dist/bar.js     2854
+node_modules/browserify/node_modules/browser-pack/_prelude.js   463
+dist/foo.js     137
+<unmapped>      0
 ```
 ## Explore and output result as HTML
 ```
@@ -96,10 +96,10 @@ source-map-explorer script.js --tsv --replace dist node_modules --with gist modu
 ```
 ```
 Source  Size
-463     modules/browserify/modules/browser-pack/_prelude.js
-2854    gist/bar.js
-137     gist/foo.js
-0       <unmapped>
+gist/bar.js     2854
+modules/browserify/modules/browser-pack/_prelude.js     463
+gist/foo.js     137
+<unmapped>      0  
 ```
 
 ## Remove `<unmapped>` from result files
@@ -108,9 +108,9 @@ source-map-explorer script.js --tsv --only-mapped
 ```
 ```
 Source  Size
-463     node_modules/browserify/node_modules/browser-pack/_prelude.js
-2854    dist/bar.js
-137     dist/foo.js
+dist/bar.js     2854
+node_modules/browserify/node_modules/browser-pack/_prelude.js   463
+dist/foo.js     137   
 ```
 
 ## Do not remove common path prefix
