@@ -6,13 +6,13 @@ source-map-explorer -h
 ```
 Analyze and debug space usage through source maps.
 Usage:
-source-map-explorer script.js [script.js.map] [--json | --html | --tsv | --file map.html] [-m | --only-mapped] [--replace=BEFORE_1 BEFORE_2 --with=AFTER_1 AFTER_2] [--no-root] [--version] [--help | -h]
+source-map-explorer script.js [script.js.map] [--json [result.json] | --html [result.html] | --tsv [result.csv]] [-m | --only-mapped] [--replace=BEFORE_1 BEFORE_2 --with=AFTER_1 AFTER_2] [--no-root] [--version] [--help | -h]
 
 Output:
-  --json  Output JSON (on stdout) instead of generating HTML and opening the browser.  [boolean]
-  --tsv   Output TSV (on stdout) instead of generating HTML and opening the browser.  [boolean]
-  --html  Output HTML (on stdout) rather than opening a browser.  [boolean]
-  --file  Save HTML output to specified file.  [string]
+  --json  If filename specified save output as JSON to specified file otherwise output to stdout.  [string]
+  --tsv   If filename specified save output as TSV to specified file otherwise output to stdout.  [string]
+  --html  If filename specified save output as HTML to specified file otherwise output to stdout rather than opening a browser.  [string]
+  --file
 
 Replace:
   --replace  Apply a simple find/replace on source file names. This can be used to fix some oddities with paths which appear in the source map generation process. Accepts regular expressions.  [array]
@@ -25,9 +25,11 @@ Options:
   -h, --help         Show help  [boolean]
 
 Examples:
-  source-map-explorer script.js script.js.map  Explore bundle
-  source-map-explorer script.js                Explore bundle with inline source map
-  source-map-explorer dist/js/*.*              Explore all bundles inside dist/js folder
+  source-map-explorer script.js script.js.map       Explore bundle
+  source-map-explorer script.js                     Explore bundle with inline source map
+  source-map-explorer dist/js/*.*                   Explore all bundles inside dist/js folder
+  source-map-explorer script.js --tsv               Explore and output result as TSV to stdout
+  source-map-explorer script.js --json result.json  Explore and save result as JSON to the file
 ```
 
 ## Explore bundle and view result as an interactive map
@@ -88,7 +90,7 @@ source-map-explorer script.js --html
 ```
 ## Explore and save result as HTML file
 ```
-source-map-explorer script.js --file ./sme/result.html
+source-map-explorer script.js --html ./sme/result.html
 ```
 ## Replace substring in filenames
 ```
@@ -119,7 +121,7 @@ source-map-explorer script.js --tsv --no-root
 ```
 
 ## On error
-Errors will be displayed only if `--file` or no output flags specified
+Errors will be displayed only if no output flags specified
 ```
 source-map-explore with-unmapped.js no-map.js
 ```
