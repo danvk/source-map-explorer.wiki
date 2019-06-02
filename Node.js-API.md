@@ -13,9 +13,10 @@
    ```  
 `options`:
 * `onlyMapped`: boolean (default `false`) - Exclude "unmapped" bytes from the output. This will result in total counts less than the file size
-* `html`: boolean (default `false`) - When `true` html will be included in returned object
-* `file`: string - Saves result HTML to specified file
-* `noRoot`: boolean (default `false`) - To simplify the visualization, source-map-explorer will remove any prefix shared by all sources. If you wish to disable this behavior set `noRoot: true`
+* `output`: Output result as a string options
+    * `format`: string - Either `'json'`, `'tsv'` or `'html'`
+    * `filename`: Filename to save output to
+* `noRoot`: boolean (default `false`) - To simplify the visualization, source-map-explorer will remove any prefix shared by all sources. If you wish to disable this behaviour set `noRoot: true`
 * `replaceMap`: { [from: string]: [string] } - The paths in source maps sometimes have artifacts that are difficult to get rid of. `replaceMap` let you do simple find & replaces on the paths (e.g. `replaceMap: { 'dist': 'src' }`). Be aware that the find/replace is done _after_ eliminating shared prefixes between paths. These are regular expressions.
 
 Returns `Promise` that is resolved to an object with properties:
@@ -24,7 +25,7 @@ Returns `Promise` that is resolved to an object with properties:
   * `totalBytes`: number - Size of the provided file
   * `unmappedBytes`: number
   * `files`: { [sourceFile: string]: number }[] - Map containing filenames from the source map and size in bytes they take inside of provided file. Additional key  `<unmapped>` is included if `options.onlyMapped` is `false`.
-* `html`: string - Contains self-packed HTML that can be opened in the browser, only if `options.html` is `true`
+* `output`: string - Result as a string if `output.format` options specified. If `output='html'` it contains self-packed HTML that can be opened in the browser
 * `errors`: array - List of bundle explore error objects
   * `bundleName`: string - Path associated with the bundle
   * `code`: string - Error code
@@ -49,12 +50,15 @@ The promise is rejected when there is a fatal error or all bundles explore faile
 ```
 explore('js/*.*', {
   file: './sme-results/2019-04-27.html',
-  html: true,
+  output: { 
+    format: 'html',
+    filename: './sme-result.html'
+  },
   noRoot: true,
   onlyMapped: true,
   replaceMap: {
-    dist: '',
-  },
+    dist: ''
+  }
 })
   .then((result: ExploreResult) => {
     result.errors.forEach((error: ExploreErrorResult) => {
