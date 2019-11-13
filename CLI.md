@@ -12,7 +12,6 @@ Output:
   --json  If filename specified save output as JSON to specified file otherwise output to stdout.  [string]
   --tsv   If filename specified save output as TSV to specified file otherwise output to stdout.  [string]
   --html  If filename specified save output as HTML to specified file otherwise output to stdout rather than opening a browser.  [string]
-  --file
 
 Replace:
   --replace  Apply a simple find/replace on source file names. This can be used to fix some oddities with paths which appear in the source map generation process. Accepts regular expressions.  [array]
