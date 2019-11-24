@@ -13,6 +13,7 @@
    ```  
 `options`:
 * `onlyMapped`: boolean (default `false`) - Exclude "unmapped" bytes from the output. This will result in total counts less than the file size
+* `excludeSourceMapComment`: [boolean] (default `false`) - Exclude source map comment size from output. This will result in total counts less than the file size
 * `output`: Output result as a string options
     * `format`: string - Either `'json'`, `'tsv'` or `'html'`
     * `filename`: Filename to save output to
@@ -24,6 +25,8 @@ Returns `Promise` that is resolved to an object with properties:
   * `bundleName`: string - Path associated with the bundle
   * `totalBytes`: number - Size of the provided file
   * `unmappedBytes`: number
+  * `eolBytes`: number - Bytes taken by end of line characters
+  * `sourceMapCommentBytes`: number - `sourceMappingURL` comment bytes
   * `files`: { [sourceFile: string]: number }[] - Map containing filenames from the source map and size in bytes they take inside of provided file. Additional key  `<unmapped>` is included if `options.onlyMapped` is `false`.
 * `output`: string - Result as a string if `output.format` options specified. If `output='html'` it contains self-packed HTML that can be opened in the browser
 * `errors`: array - List of bundle explore error objects
@@ -40,7 +43,11 @@ The promise is rejected when there is a fatal error or all bundles explore faile
 * `NoBundles` - Empty array is passed to `explore`
 * `OneSourceSourceMap` - Bundle source map only contains one source
 * `UnmappedBytes` (warning) - There are unmapped bytes
+* `InvalidMappingLine` - Source map refers to the generated line beyond source last line
+* `InvalidMappingColumn` - Source map refers to generated column beyond source last column at the line
 * `CannotSaveFile` - Error saving HTML to file when `file` option specified
+* `CannotCreateTempFile` - Temporary HTLM file with visualization cannot be created. Check temporary folder access. 
+* `CannotOpenTempFile` - Temporary HTLM file cannot be opened. Check if default browser can openen html files.
 * Node.js error code (e.g. 'ENOENT')
 
 ## Examples
